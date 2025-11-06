@@ -2,19 +2,31 @@
 let lspOpts = #{autoHighlightDiags: v:true}
 autocmd User LspSetup call LspOptionsSet(lspOpts)
 let lspServers = [
-      \ #{
-      \   name: 'rust-analyzer',
-      \   filetype: ['rust'],
-      \   path: 'rust-analyzer',
-      \   args: []
-      \ },
-      \ #{
-      \     name: 'bash',
-      \     path: 'bash-language-server',
-      \     args: [ 'start' ],
-      \     filetype: [ 'sh' ]
-      \ }
-      \ ]
+    \ #{
+    \   name: 'rust-analyzer',
+    \   filetype: ['rust'],
+    \   path: 'rust-analyzer',
+    \   args: []
+    \ },
+    \ #{
+    \   name: 'bash',
+    \   path: 'bash-language-server',
+    \   args: [ 'start' ],
+    \   filetype: [ 'sh' ]
+    \ },
+    \ #{
+    \   name: 'clangd',
+    \   filetype: ['c', 'cpp'],
+    \   path: 'clangd',
+    \   args: ['--background-index', '--clang-tidy']
+    \ },
+    \ #{
+    \   name: 'cssls',
+    \   filetype: ['css'],
+    \   path: 'css-languageserver',
+    \   args: ['--stdio'],
+    \ }
+\ ]
 
 autocmd User LspSetup call LspAddServer(lspServers)
 
